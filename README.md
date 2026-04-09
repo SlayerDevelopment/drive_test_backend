@@ -333,6 +333,49 @@ fetch('http://localhost:8000/questions/random?count=40')
 
 ---
 
+## CORS - Acceso desde Frontend
+
+Esta API está configurada para aceptar solicitudes desde **cualquier origen** (CORS habilitado). Esto permite que tu aplicación frontend (React, Vue, Angular, etc.) en localhost o cualquier dominio pueda consultar la API sin errores de CORS.
+
+### Headers CORS configurados
+
+```
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Headers: *
+Access-Control-Allow-Credentials: true
+```
+
+### Ejemplo desde JavaScript
+
+```javascript
+// Fetch desde cualquier origen
+fetch('http://localhost:8000/questions/random?count=40')
+  .then(res => res.json())
+  .then(preguntas => console.log(preguntas))
+  .catch(err => console.error('Error:', err));
+```
+
+### ⚠️ Para Producción
+
+Si deseas restringir CORS a orígenes específicos, modifica `main.py`:
+
+```python
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://tu-dominio.com",
+        "https://www.tu-dominio.com",
+        "http://localhost:3000"  # Para desarrollo
+    ],
+    allow_credentials=True,
+    allow_methods=["GET", "OPTIONS"],
+    allow_headers=["*"],
+)
+```
+
+---
+
 ## Desarrollo
 
 Para ver los cambios en tiempo real mientras desarrollas, el servidor se reinicia automáticamente:

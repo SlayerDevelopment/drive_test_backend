@@ -1,6 +1,7 @@
 import pdfplumber
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Dict
 import random
@@ -168,6 +169,15 @@ app = FastAPI(
     title="Drive Test Backend",
     description="Backend para preguntas de examen de licencia de conducir Clase A Categoría I",
     version="1.0.0"
+)
+
+# Configurar CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Permite solicitudes desde cualquier origen
+    allow_credentials=True,
+    allow_methods=["*"],  # Permite todos los métodos HTTP (GET, POST, PUT, DELETE, etc.)
+    allow_headers=["*"],  # Permite todos los headers
 )
 
 # Crear directorio de imágenes si no existe
